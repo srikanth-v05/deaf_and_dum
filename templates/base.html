@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SignBridge{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="noise"></div>
+
+  <div class="page-shell">
+    <header class="top-bar">
+      <a href="{{ url_for('home') }}" class="brand">
+        <span class="brand-icon">&#9995;</span>
+        <span class="brand-text">SignBridge</span>
+      </a>
+      <nav class="nav-pills">
+        <a class="pill {% if request.endpoint in ('home', 'sign_to_text') %}active{% endif %}"
+           href="{{ url_for('sign_to_text') }}">Sign &rarr; Text</a>
+        <a class="pill {% if request.endpoint == 'text_to_sign' %}active{% endif %}"
+           href="{{ url_for('text_to_sign') }}">Text &rarr; Sign</a>
+        <a class="pill {% if request.endpoint == 'predictor' %}active{% endif %}"
+           href="{{ url_for('predictor') }}">Predictor</a>
+        <a class="pill {% if request.endpoint == 'collector' %}active{% endif %}"
+           href="{{ url_for('collector') }}">Collector</a>
+      </nav>
+    </header>
+
+    <section class="hero fade-up">
+      {% block hero %}{% endblock %}
+    </section>
+
+    <main class="content fade-up">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

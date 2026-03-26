@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Text to Sign - SignBridge{% endblock %}
+
+{% block hero %}
+<h1>Text &amp; Voice &rarr; Sign Animation</h1>
+<p class="hero-sub">Type a sentence or speak into the mic, then play the generated sign-language video sequence.</p>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-2">
+  <section class="card">
+    <h2 class="card-title">Input</h2>
+    <p class="card-sub">Use voice capture or type any sentence to generate sign clips.</p>
+    <form action="{{ url_for('text_to_sign') }}" method="post">
+      <div class="input-row">
+        <input
+          type="text"
+          name="sen"
+          class="text-input flex-1"
+          id="speechToText"
+          placeholder="Example: We will meet tomorrow"
+          value="{{ text }}"
+          autocomplete="off"
+        >
+        <button type="button" class="btn btn-icon" onclick="record()" title="Speak">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <input type="submit" class="btn btn-accent" value="Convert">
+      </div>
+    </form>
+
+    <div class="results-stack mt-sm">
+      <div class="result-box">
+        <span class="result-label">Original Text</span>
+        <p class="result-sentence">{{ text if text else 'No text submitted yet.' }}</p>
+      </div>
+      <div class="result-box">
+        <span class="result-label">Generated Sign Tokens</span>
+        <div class="token-list" id="list">
+          {% if words %}
+            {% for word in words %}
+            <span class="token">{{ word }}</span>
+            {% endfor %}
+          {% else %}
+            <span class="token token-empty">No tokens yet</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Animation Player</h2>
+    <p class="card-sub">Click play to run clips in sequence based on generated tokens.</p>
+    <div class="player-stage">
+      <video id="videoPlayer" preload="auto" controls>
+        <source src="" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+    <div class="action-row mt-sm">
+      <button class="btn btn-accent" type="button" onclick="playPause()">Play / Pause</button>
+      <span id="playStatus" class="status-pill">Idle</span>
+    </div>
+    <p class="notice mt-sm">Best experience in Chrome or Edge for speech recognition support.</p>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/text-to-sign.js') }}"></script>
+{% endblock %}

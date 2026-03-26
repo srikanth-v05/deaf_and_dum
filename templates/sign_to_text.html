@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign to Text - SignBridge{% endblock %}
+
+{% block hero %}
+<h1>Sign Language &rarr; Text</h1>
+<p class="hero-sub">Show a hand sign in the camera. The app predicts letters, builds sentences, and suggests words in real time.</p>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-2">
+  <article class="card">
+    <h2 class="card-title">Live Camera</h2>
+    <div class="media-wrap">
+      <video id="camera" autoplay playsinline muted></video>
+      <canvas id="captureCanvas" width="640" height="480" hidden></canvas>
+    </div>
+    <button id="cameraToggle" class="btn btn-outline full-w mt-sm">Stop Camera</button>
+  </article>
+
+  <article class="card">
+    <h2 class="card-title">Skeleton View</h2>
+    <div class="media-wrap media-placeholder">
+      <img id="skeletonImage" alt="Detected hand skeleton" />
+    </div>
+  </article>
+
+  <article class="card">
+    <h2 class="card-title">Prediction</h2>
+    <div class="result-box">
+      <span class="result-label">Character</span>
+      <span id="symbol" class="result-symbol">-</span>
+    </div>
+    <div class="result-box mt-sm">
+      <span class="result-label">Sentence</span>
+      <p id="sentence" class="result-sentence">&nbsp;</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2 class="card-title">Suggestions</h2>
+    <div id="suggestions" class="suggestion-grid">
+      <button class="btn btn-suggestion" data-index="1">Suggestion 1</button>
+      <button class="btn btn-suggestion" data-index="2">Suggestion 2</button>
+      <button class="btn btn-suggestion" data-index="3">Suggestion 3</button>
+      <button class="btn btn-suggestion" data-index="4">Suggestion 4</button>
+    </div>
+    <div class="action-row mt-sm">
+      <button id="clearBtn" class="btn btn-danger flex-1">Clear</button>
+      <button id="speakBtn" class="btn btn-accent flex-1">Speak</button>
+    </div>
+    <p id="status" class="status-text">Initializing camera...</p>
+  </article>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/sign-to-text.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Collector - SignBridge{% endblock %}
+
+{% block hero %}
+<h1>Dataset Collection Workbench</h1>
+<p class="hero-sub">Capture and save processed samples for any label directly from the browser.</p>
+{% endblock %}
+
+{% block content %}
+<div class="grid grid-3">
+  <article class="card">
+    <h2 class="card-title">Live Camera</h2>
+    <div class="media-wrap">
+      <video id="camera" autoplay playsinline muted></video>
+      <canvas id="captureCanvas" width="640" height="480" hidden></canvas>
+    </div>
+    <button id="cameraToggle" class="btn btn-outline full-w mt-sm">Stop Camera</button>
+  </article>
+
+  <article class="card span-2">
+    <h2 class="card-title">Collection Controls</h2>
+
+    <label class="field-label" for="datasetDir">Dataset Directory</label>
+    <input id="datasetDir" class="text-input full-w" value="collected_data" />
+
+    <div class="control-grid mt-sm">
+      <div>
+        <label class="field-label" for="labelSelect">Label</label>
+        <select id="labelSelect" class="text-input full-w"></select>
+      </div>
+      <div>
+        <label class="field-label" for="sampleEvery">Sample Every N Frames</label>
+        <input id="sampleEvery" class="text-input full-w" type="number" value="3" min="1" max="20" />
+      </div>
+      <div>
+        <label class="field-label" for="targetCount">Auto Target</label>
+        <input id="targetCount" class="text-input full-w" type="number" value="180" min="1" max="10000" />
+      </div>
+    </div>
+
+    <p class="field-label mt-sm">Save Modes</p>
+    <div class="modes-grid" id="modeContainer">
+      <label class="mode-check"><input type="checkbox" value="skeleton" checked> Skeleton</label>
+      <label class="mode-check"><input type="checkbox" value="gray"> Gray</label>
+      <label class="mode-check"><input type="checkbox" value="binary"> Binary</label>
+      <label class="mode-check"><input type="checkbox" value="gray_with_drawing"> Gray + Drawing</label>
+    </div>
+
+    <div class="action-row mt-sm">
+      <button id="saveOneBtn" class="btn btn-accent flex-1">Save One</button>
+      <button id="autoBtn" class="btn btn-outline flex-1">Start Auto</button>
+      <button id="nextLabelBtn" class="btn btn-danger flex-1">Next Label</button>
+    </div>
+
+    <p id="status" class="status-text">Initializing camera...</p>
+    <p id="countInfo" class="status-text">Counts: -</p>
+  </article>
+
+  <article class="card">
+    <h2 class="card-title">Skeleton</h2>
+    <div class="media-wrap media-placeholder"><img id="previewSkeleton" alt="Skeleton preview" /></div>
+  </article>
+
+  <article class="card">
+    <h2 class="card-title">Gray</h2>
+    <div class="media-wrap media-placeholder"><img id="previewGray" alt="Gray preview" /></div>
+  </article>
+
+  <article class="card">
+    <h2 class="card-title">Binary</h2>
+    <div class="media-wrap media-placeholder"><img id="previewBinary" alt="Binary preview" /></div>
+  </article>
+
+  <article class="card">
+    <h2 class="card-title">Gray With Drawing</h2>
+    <div class="media-wrap media-placeholder"><img id="previewGrayDrawing" alt="Gray with drawing preview" /></div>
+  </article>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/collector.js') }}"></script>
+{% endblock %}
