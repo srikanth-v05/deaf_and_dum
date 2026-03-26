@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dataset Collector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="container">
+    <nav class="top-nav">
+      <a class="nav-link" href="{{ url_for('index') }}">Translator</a>
+      <a class="nav-link" href="{{ url_for('predictor') }}">Predictor</a>
+      <a class="nav-link active" href="{{ url_for('collector') }}">Collector</a>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Migration from Data Collection Scripts</p>
+      <h1>Dataset Collection Workbench</h1>
+      <p class="subtitle">Capture and save processed samples for any label directly from the browser.</p>
+    </header>
+
+    <section class="grid collector-grid">
+      <article class="card panel-live">
+        <h2>Live Camera</h2>
+        <div class="video-wrap">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="captureCanvas" width="640" height="480" hidden></canvas>
+        </div>
+        <button id="cameraToggle" class="btn secondary">Stop Camera</button>
+      </article>
+
+      <article class="card panel-actions">
+        <h2>Collection Controls</h2>
+
+        <label class="form-label" for="datasetDir">Dataset Directory</label>
+        <input id="datasetDir" class="text-input" value="collected_data" />
+
+        <div class="inline-controls">
+          <div>
+            <label class="form-label" for="labelSelect">Label</label>
+            <select id="labelSelect" class="text-input"></select>
+          </div>
+          <div>
+            <label class="form-label" for="sampleEvery">Sample Every N Frames</label>
+            <input id="sampleEvery" class="text-input" type="number" value="3" min="1" max="20" />
+          </div>
+          <div>
+            <label class="form-label" for="targetCount">Auto Target</label>
+            <input id="targetCount" class="text-input" type="number" value="180" min="1" max="10000" />
+          </div>
+        </div>
+
+        <p class="label">Save Modes</p>
+        <div class="modes-grid" id="modeContainer">
+          <label><input type="checkbox" value="skeleton" checked> Skeleton</label>
+          <label><input type="checkbox" value="gray"> Gray</label>
+          <label><input type="checkbox" value="binary"> Binary</label>
+          <label><input type="checkbox" value="gray_with_drawing"> Gray + Drawing</label>
+        </div>
+
+        <div class="controls">
+          <button id="saveOneBtn" class="btn primary">Save One</button>
+          <button id="autoBtn" class="btn secondary">Start Auto</button>
+          <button id="nextLabelBtn" class="btn danger">Next Label</button>
+        </div>
+
+        <p id="status" class="status">Initializing camera...</p>
+        <p id="countInfo" class="status">Counts: -</p>
+      </article>
+
+      <article class="card panel-skeleton">
+        <h2>Skeleton</h2>
+        <img id="previewSkeleton" alt="Skeleton preview" />
+      </article>
+
+      <article class="card panel-skeleton">
+        <h2>Gray</h2>
+        <img id="previewGray" alt="Gray preview" />
+      </article>
+
+      <article class="card panel-skeleton">
+        <h2>Binary</h2>
+        <img id="previewBinary" alt="Binary preview" />
+      </article>
+
+      <article class="card panel-skeleton">
+        <h2>Gray With Drawing</h2>
+        <img id="previewGrayDrawing" alt="Gray with drawing preview" />
+      </article>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/collector.js') }}"></script>
+</body>
+</html>
