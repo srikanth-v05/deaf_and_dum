@@ -15,7 +15,7 @@ from sign_engine import SignLanguageEngine
 
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "cnn8grps_rad1_model.h5"
-ASSETS_DIR = BASE_DIR / "text_to_sign" / "assets"
+ASSETS_DIR = BASE_DIR / "assets"
 
 app = Flask(__name__)
 
